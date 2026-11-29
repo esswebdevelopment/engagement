@@ -1,14 +1,12 @@
 import Header from "../components/Header.jsx";
 import MusicToggle from "../components/MusicToggle.jsx";
+import Transicao from "../components/Transicao.jsx";
 import Boasvindas from "../components/Boasvindas.jsx";
 import Evento from "../components/Evento.jsx";
-// import Detalhes from "../components/Detalhes.jsx";
-// import Confirmacao from "../components/Confirmacao.jsx";
 import hero from "../assets/hero.jpg";
 import tituloDesktop from "../assets/We Will Have Our Engagement. Home.svg";
 import tituloMobile from "../assets/We Will Have Our Engagement..svg";
 import "../styles/home.css";
-// import "../styles/secoes.css";
 
 export default function Home({ entered, music }) {
   return (
@@ -38,8 +36,8 @@ export default function Home({ entered, music }) {
       {/* tudo que vem depois da capa fica aqui dentro: o fundo cobre a hero,
           que continua "presa" atrás durante a rolagem */}
       <div className="pagina">
-        <Boasvindas />
-        <Evento />
+        {/* seção branca fica parada e a vermelha entra da esquerda para a direita */}
+        <Transicao fundo={<Boasvindas />} painel={<Evento />} />
       </div>
     </>
   );

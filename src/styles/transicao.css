@@ -1,0 +1,76 @@
+/* Altura = 1 tela (o palco) + 1 tela de rolagem, que é o tempo da animação.
+   Para a seção vermelha entrar mais rápido ou mais devagar, mude o "100svh" de baixo. */
+.transicao {
+  position: relative;
+  --p: 0; /* andamento da animação, de 0 a 1 (atualizado pelo useScrollProgress) */
+  height: 200vh;
+  height: calc(100lvh + 100svh);
+}
+
+/* palco: fica preso no topo enquanto a animação acontece */
+.transicao__palco {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh; /* altura máxima do celular: nunca deixa uma fresta da capa */
+  overflow: hidden;
+}
+
+/* seção branca: preenche o palco */
+.transicao__fundo {
+  height: 100%;
+}
+
+.transicao__fundo .boasvindas {
+  height: 100%;
+  min-height: 0;
+}
+
+/* seção vermelha: desliza da esquerda (-100%) até a posição final (0) */
+.transicao__painel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: translate3d(calc((var(--p) - 1) * 100%), 0, 0);
+  will-change: transform;
+}
+
+.transicao__painel .evento {
+  height: 100%;
+  min-height: 0;
+}
+
+/* antes de começar, o painel fica escondido (e fora do alcance do teclado) */
+.transicao:not([data-aberto]) .transicao__painel {
+  visibility: hidden;
+}
+
+/* quem prefere menos movimento: as duas seções ficam uma embaixo da outra, sem animação */
+@media (prefers-reduced-motion: reduce) {
+  .transicao {
+    height: auto;
+  }
+
+  .transicao__palco {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .transicao__fundo,
+  .transicao__fundo .boasvindas {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .transicao__painel {
+    position: static;
+    transform: none;
+    visibility: visible !important;
+  }
+
+  .transicao__painel .evento {
+    height: auto;
+    min-height: 100svh;
+  }
+}
