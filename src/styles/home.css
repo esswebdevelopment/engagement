@@ -38,7 +38,7 @@
   left: 50%;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 7svh);
   z-index: 2;
-  width: min(88vw, 720px);
+  width: min(84vw, 520px); /* antes: min(88vw, 720px). A versão em linhas quebradas é quase quadrada */
   margin: 0;
   transform: translateX(-50%);
   /* escondido até a Home ser revelada */
