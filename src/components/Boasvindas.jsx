@@ -1,5 +1,5 @@
 import useReveal from "../hooks/useReveal.js";
-import textoBoas from "../assets/text_boas2.svg";
+import textoBoas from "../assets/v2.svg";
 import "../styles/boasvindas.css";
 
 // Texto da imagem, para leitores de tela

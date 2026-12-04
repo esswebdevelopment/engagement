@@ -45,7 +45,7 @@
    Para aumentar ou diminuir o texto, mude o width / max-width. */
 .boasvindas__texto {
   display: block;
-  width: 85%;
+  width: 60%;
   max-width: 320px;
   height: auto;
   margin: 0 auto;

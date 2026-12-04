@@ -26,8 +26,10 @@
   min-height: 0;
 }
 
-/* seção vermelha: desliza da esquerda (-100%) até a posição final (0) */
 .transicao__painel {
+  /* o palco tem a altura máxima do celular (lvh); isto sobe os enfeites de baixo
+     para não ficarem escondidos atrás da barra do navegador */
+  --canto-base: calc(100lvh - 100svh);
   position: absolute;
   inset: 0;
   z-index: 2;
