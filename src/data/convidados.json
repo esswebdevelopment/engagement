@@ -1,0 +1,20 @@
+[
+  { "codigo": "maria-jose", "nome": "Maria e José", "plural": true },
+  { "codigo": "tia-lia", "nome": "Lia", "plural": false },
+  { "codigo": "fam-souza", "nome": "Família Souza", "plural": true },
+  { "codigo": "ana-erick", "nome": "Ana e Erick", "plural": true },
+  {
+    "codigo": "pad-carlos-lu",
+    "nome": "Carlos e Lúcia",
+    "plural": true,
+    "tipo": "padrinhos",
+    "mensagem": "Mensagem pessoal opcional, que aparece só na carta deste casal."
+  },
+  {
+    "codigo": "pad-joel-su",
+    "nome": "Joel e Suely",
+    "plural": true,
+    "tipo": "padrinhos",
+    "mensagem": "Mensagem pessoal opcional, que aparece só na carta deste casal."
+  }
+]

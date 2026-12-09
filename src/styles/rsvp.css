@@ -1,0 +1,144 @@
+/* ============ RSVP ============ */
+.rsvp {
+  --rsvp-fundo: var(--branco);
+  --rsvp-texto: var(--preto);
+  --rsvp-destaque: var(--vinho);
+  --rsvp-sobre-destaque: var(--branco);
+
+  position: relative;
+  z-index: 1; /* cobre a hero, que fica "grudada" atrás (sticky) */
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 160px 20px calc(env(safe-area-inset-bottom, 0px) + 72px);
+  background: var(--rsvp-fundo);
+  color: var(--rsvp-texto);
+  text-align: center;
+}
+
+/* Padrinhos: fundo vinho, ecoando a seção do evento */
+.rsvp--padrinhos {
+  --rsvp-fundo: var(--vinho);
+  --rsvp-texto: var(--branco);
+  --rsvp-destaque: var(--branco);
+  --rsvp-sobre-destaque: var(--vinho);
+}
+
+.rsvp__conteudo {
+  position: relative; /* referência do Canto */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  opacity: 0;
+  transition: opacity 1.6s ease 0.2s;
+}
+.rsvp--visible .rsvp__conteudo {
+  opacity: 1;
+}
+
+.rsvp__saudacao {
+  margin: 0;
+  font-family: var(--font-texto);
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+}
+
+.rsvp__titulo {
+  margin: 0;
+  font-family: var(--font-elegante);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  line-height: 1.2;
+  outline: none; /* o foco é só para leitores de tela */
+}
+
+.rsvp__texto {
+  margin: 0;
+  max-width: 36ch;
+  font-family: var(--font-texto);
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.rsvp__status {
+  font-family: var(--font-texto);
+  font-size: 1.1rem;
+}
+
+.rsvp__botoes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Botões grandes: alvo de toque confortável (68px) e texto de 1.3rem */
+.rsvp__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 68px;
+  padding: 16px 22px;
+  border: 2px solid var(--rsvp-destaque);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--rsvp-destaque);
+  font-family: var(--font-texto);
+  font-size: 1.3rem;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.rsvp__botao--sim {
+  background: var(--rsvp-destaque);
+  color: var(--rsvp-sobre-destaque);
+}
+
+.rsvp__botao--nao:hover {
+  background: color-mix(in srgb, var(--rsvp-destaque) 12%, transparent);
+}
+
+.rsvp__botao--suave {
+  min-height: 56px;
+  border-width: 1px;
+  font-size: 1.15rem;
+  opacity: 0.9;
+}
+.rsvp__botao--suave:hover {
+  opacity: 1;
+}
+
+.rsvp__botao:focus-visible {
+  outline: 3px solid var(--rsvp-destaque);
+  outline-offset: 4px;
+}
+
+.rsvp__botao:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.rsvp__icone {
+  flex: none;
+}
+
+@media (min-width: 900px) {
+  .rsvp {
+    padding-top: 200px;
+  }
+  .rsvp__botao--sim:hover {
+    opacity: 0.9;
+  }
+}

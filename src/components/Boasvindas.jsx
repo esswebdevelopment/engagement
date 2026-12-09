@@ -1,13 +1,9 @@
 import useReveal from "../hooks/useReveal.js";
-import textoBoas from "../assets/v2.svg";
+import { boasvindas } from "../data/boasvindas.js";
 import "../styles/boasvindas.css";
 
-// Texto da imagem, para leitores de tela
-const TEXTO_ALT =
-  "Ter você aqui torna essa ocasião ainda mais significativa. Preparamos tudo com muito carinho para que esta noite seja repleta de sorrisos, abraços, boas lembranças e momentos que ficarão guardados para sempre em nossos corações. Com muito carinho, seja bem-vindo(a) à nossa celebração!";
-
 // Seção branca com a moldura ornamentada e o texto de boas-vindas dentro.
-// É a primeira seção que sobe por cima da capa.
+// O texto vem de src/data/boasvindas.js (é lá que você edita).
 export default function Boasvindas() {
   const [ref, visivel] = useReveal(0.2);
 
@@ -19,7 +15,14 @@ export default function Boasvindas() {
     >
       {/* a moldura é desenhada pelo CSS (border-image) e se ajusta ao tamanho do texto */}
       <div className="boasvindas__moldura">
-        <img className="boasvindas__texto" src={textoBoas} alt={TEXTO_ALT} />
+        <div className="boasvindas__texto">
+          {boasvindas.paragrafos.map((p, i) => (
+            <p key={i} className="boasvindas__paragrafo">
+              {p}
+            </p>
+          ))}
+          <p className="boasvindas__fecho">{boasvindas.fecho}</p>
+        </div>
       </div>
     </section>
   );

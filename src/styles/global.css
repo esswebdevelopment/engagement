@@ -16,8 +16,8 @@
   --vinho: #580000;
   --branco: #ffffff;
   --font-titulo: "Diplomat", "Pinyon Script", "Snell Roundhand", cursive;
-  --font-texto: "Garamond", Georgia, serif;
-  --font-elegante: "Cormorant Garamond", Garamond, Georgia, serif;
+  --font-texto: "adobe-garamond-pro", "EB Garamond", Garamond, Georgia, serif;
+  --font-elegante: "adobe-garamond-pro", "EB Garamond", Garamond, Georgia, serif;
 }
 
 *,
