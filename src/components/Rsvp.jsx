@@ -91,8 +91,8 @@ function RsvpCartao({ status, convidado, variante }) {
       aria-label="Confirmação de presença"
     >
       <div className="rsvp__conteudo" aria-busy={enviando}>
-        <Canto posicao="seta-cima" cor={cor} />
-
+        <Canto posicao="seta-cima" cor="branco" />
+        
         {status === "ok" && <p className="rsvp__saudacao">{t.saudacao(convidado.nome)}</p>}
 
         <h2 ref={tituloRef} tabIndex={-1} className="rsvp__titulo">

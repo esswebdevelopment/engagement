@@ -26,13 +26,4 @@ export const rsvpTextos = {
       "O link pode estar incompleto. Fale conosco pelo WhatsApp que resolvemos rapidinho.",
     invalidoWhatsapp: "Falar pelo WhatsApp",
   },
-
-  padrinhos: {
-    pergunta: (p) =>
-      p ? "Podemos contar com vocês nessa noite?" : "Podemos contar com você nessa noite?",
-    sim: (p) => (p ? "Sim, estaremos ao lado de vocês!" : "Sim, estarei ao lado de vocês!"),
-    obrigadoSimTitulo: "Que alegria ter vocês!",
-    obrigadoSimTexto: () =>
-      "A sua resposta foi registrada. Obrigado por fazerem parte da nossa história.",
-  },
 };

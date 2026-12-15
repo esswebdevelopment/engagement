@@ -5,8 +5,9 @@ import Boasvindas from "../components/Boasvindas.jsx";
 import Evento from "../components/Evento.jsx";
 import hero from "../assets/hero.jpg";
 import useConvidado from "../hooks/useConvidado.js";
-import Padrinhos from "../components/Padrinhos.jsx";
 import Rsvp from "../components/Rsvp.jsx";
+import DressCode from "../components/DressCode.jsx";
+import Cortesia from "../components/Cortesia.jsx";
 import tituloDesktop from "../assets/We Will Have Our Engagement. Home.svg";
 import tituloMobile from "../assets/We Will Have Our Engagement..svg";
 import "../styles/home.css";
@@ -14,7 +15,6 @@ import "../styles/home.css";
 export default function Home({ entered, music }) {
 
   const { status, convidado } = useConvidado();
-  const padrinhos = Boolean(convidado?.padrinhos);
 
   return (
     <>
@@ -43,11 +43,11 @@ export default function Home({ entered, music }) {
       {/* tudo que vem depois da capa fica aqui dentro: o fundo cobre a hero,
           que continua "presa" atrás durante a rolagem */}
       <div className="pagina">
-        {padrinhos && <Padrinhos convidado={convidado} />}
         {/* seção branca fica parada e a vermelha entra da esquerda para a direita */}
         <Transicao fundo={<Boasvindas />} painel={<Evento />} />
-        <Rsvp status={status} convidado={convidado} variante={padrinhos ? "padrinhos" : "padrao"} />
-      </div>
+        <DressCode />
+        <Cortesia />
+        <Rsvp status={status} convidado={convidado} />      </div>
     </>
   );
 }

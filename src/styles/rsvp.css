@@ -1,9 +1,9 @@
 /* ============ RSVP ============ */
 .rsvp {
-  --rsvp-fundo: var(--branco);
-  --rsvp-texto: var(--preto);
-  --rsvp-destaque: var(--vinho);
-  --rsvp-sobre-destaque: var(--branco);
+  --rsvp-fundo: var(--vinho);
+  --rsvp-texto: var(--branco);
+  --rsvp-destaque: var(--branco);
+  --rsvp-sobre-destaque: var(--vinho);
 
   position: relative;
   z-index: 1; /* cobre a hero, que fica "grudada" atrás (sticky) */
@@ -18,12 +18,12 @@
 }
 
 /* Padrinhos: fundo vinho, ecoando a seção do evento */
-.rsvp--padrinhos {
+/* .rsvp--padrinhos {
   --rsvp-fundo: var(--vinho);
   --rsvp-texto: var(--branco);
   --rsvp-destaque: var(--branco);
   --rsvp-sobre-destaque: var(--vinho);
-}
+} */
 
 .rsvp__conteudo {
   position: relative; /* referência do Canto */

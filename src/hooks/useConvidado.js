@@ -13,8 +13,8 @@ function normalizar(g) {
     // "plural" pode vir no JSON; se não vier, deduz pelo nome ("Maria e José", "Família Souza")
     plural:
       typeof g.plural === "boolean" ? g.plural : /\s(e|&)\s|,|fam[ií]lia/i.test(g.nome),
-    padrinhos: /padrinh|madrinh/i.test(g.tipo || ""),
-    mensagem: g.mensagem || "",
+    // padrinhos: /padrinh|madrinh/i.test(g.tipo || ""),
+    // mensagem: g.mensagem || "",
   };
 }
 
