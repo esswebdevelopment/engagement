@@ -9,7 +9,7 @@ import Rsvp from "../components/Rsvp.jsx";
 import DressCode from "../components/DressCode.jsx";
 import Cortesia from "../components/Cortesia.jsx";
 import tituloDesktop from "../assets/We Will Have Our Engagement. Home.svg";
-import tituloMobile from "../assets/We Will Have Our Engagement..svg";
+import tituloMobile from "../assets/We Will Have Our Engagement.svg";
 import "../styles/home.css";
 
 export default function Home({ entered, music }) {

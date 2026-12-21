@@ -1,18 +1,10 @@
-import info from "../assets/info.svg";
 import useReveal from "../hooks/useReveal.js";
+import Arte from "./Arte.jsx";
+import evento from "../data/evento.js";
+import arte from "../assets/section-localizacao.svg";
 import "../styles/evento.css";
 
-// Maps: busca pelo nome + endereço do espaço (confirmado: Rua Dona Veridiana, 661, Higienópolis, CEP 01238-010)
-const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=" +
-  encodeURIComponent(
-    "Veridiana Pizzaria, Rua Dona Veridiana, 661, Higienópolis, São Paulo, 01238-010"
-  );
-
-// texto da imagem, para leitores de tela
-const TEXTO_INFO =
-  "Veridiana Higienópolis — São Paulo. 30 de Janeiro de 2027, às 19h00. Rua Dona Veridiana, 661, 01238-010.";
-
+// Seção vermelha: local, data, endereço e botão "Maps" (imagem do Figma + link por cima).
 export default function Evento() {
   const [ref, visivel] = useReveal(0.3);
 
@@ -23,15 +15,12 @@ export default function Evento() {
       aria-label="Informações do evento"
     >
       <div className="evento__card">
-        <img className="evento__info" src={info} alt={TEXTO_INFO} />
-
-        {/* links invisíveis sobre os botões desenhados na imagem */}
-        <a
-          className="evento__link evento__link--maps"
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Abrir a localização no Google Maps"
+        <Arte
+          src={arte}
+          alt={evento.alt}
+          largura={244}
+          altura={135}
+          link={{ href: evento.mapsUrl, rotulo: evento.rotuloLink, x: 68, y: 105, w: 107, h: 30 }}
         />
       </div>
     </section>

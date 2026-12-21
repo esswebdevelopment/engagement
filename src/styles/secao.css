@@ -1,4 +1,4 @@
-/* Seções vermelhas depois do evento (Dress Code e Cortesia).
+/* Seções vermelhas depois do evento (Dress Code e Voucher).
    Mesmo vinho do evento, para a página seguir contínua até o RSVP. */
 .secao {
   position: relative;
@@ -10,115 +10,14 @@
   padding: 96px 20px;
   background: var(--vinho);
   color: var(--branco);
-  text-align: center;
 }
 
 .secao__conteudo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
-  width: min(86vw, 440px);
+  width: min(86vw, 520px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
 
 .secao--visible .secao__conteudo {
   opacity: 1;
-}
-
-/* fio fino no topo de cada seção, separando os assuntos */
-.secao__conteudo::before {
-  content: "";
-  width: 48px;
-  height: 1px;
-  margin-bottom: 8px;
-  background: rgba(255, 255, 255, 0.5);
-}
-
-/* "DRESS CODE" / "UMA CORTESIA PARA VOCÊS" */
-.secao__rotulo {
-  margin: 0;
-  font-family: var(--font-texto);
-  font-weight: 400;
-  font-size: 1.35rem;
-  line-height: 1.5;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  text-wrap: balance;
-}
-
-/* "Esporte fino" / "Um carinho nosso!" */
-.secao__destaque {
-  margin: 0;
-  font-family: var(--font-elegante);
-  font-style: italic;
-  font-size: 2.1rem;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.secao__texto {
-  margin: 0;
-  max-width: 36ch;
-  font-family: var(--font-texto);
-  font-size: 1.25rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-/* botão "Ver cardápio": fonte serifada (a mesma do resto do site) */
-.secao__botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 60px;
-  margin-top: 12px;
-  padding: 14px 36px;
-  border: 2px solid var(--branco);
-  border-radius: 4px;
-  color: var(--branco);
-  font-family: var(--font-texto), Georgia, serif;
-  font-size: 1.25rem;
-  letter-spacing: 0.06em;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.25s ease, color 0.25s ease;
-}
-
-.secao__botao:active {
-  background: var(--branco);
-  color: var(--vinho);
-}
-
-/* hover só em quem tem mouse (no celular ele "gruda" depois do toque) */
-@media (hover: hover) {
-  .secao__botao:hover {
-    background: var(--branco);
-    color: var(--vinho);
-  }
-}
-
-.secao__botao:focus-visible {
-  outline: 3px solid var(--branco);
-  outline-offset: 4px;
-}
-
-@media (min-width: 900px) {
-  .secao__conteudo {
-    width: 520px;
-    gap: 28px;
-  }
-
-  .secao__rotulo {
-    font-size: 1.5rem;
-  }
-
-  .secao__destaque {
-    font-size: 2.4rem;
-  }
-
-  .secao__texto {
-    font-size: 1.35rem;
-  }
 }

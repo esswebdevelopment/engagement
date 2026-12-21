@@ -12,56 +12,13 @@
   color: var(--branco);
 }
 
-/* o conteúdo aparece depois que a tela sobe */
+/* a imagem aparece depois que a tela sobe */
 .evento__card {
-  position: relative;
-  width: min(75vw, 360px);
+  width: min(86vw, 520px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
 
 .evento--visible .evento__card {
   opacity: 1;
-}
-
-.evento__info {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* área de toque exatamente sobre cada botão da imagem
-   (posições em % do tamanho do SVG, então acompanham qualquer tela) */
-.evento__link {
-  position: absolute;
-  left: 28.24%;
-  width: 43.98%;
-  height: 15.01%;
-  display: block;
-  -webkit-tap-highlight-color: transparent;
-  transition: background 0.25s ease;
-}
-
-.evento__link--maps {
-  top: 57.49%;
-}
-
-.evento__link--menu {
-  top: 84.61%;
-}
-
-.evento__link:hover,
-.evento__link:active {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.evento__link:focus-visible {
-  outline: 1px solid var(--branco);
-  outline-offset: 4px;
-}
-
-@media (min-width: 900px) {
-  .evento__card {
-    width: 420px;
-  }
 }

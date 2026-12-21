@@ -8,7 +8,7 @@
   min-height: 100svh; /* a seção branca ocupa a tela toda */
   padding: 72px 16px;
   /* mesmo branco do fundo da moldura: ela se funde com a seção */
-  background: var(--branco);
+  background: var(--creme); /* #F3F5E7 */
   color: var(--preto);
   /* "u" = quanto vale 1px do desenho original da moldura na tela.
      Aumente para cantos maiores, diminua para cantos menores. */
@@ -31,39 +31,14 @@
   border-image-slice: 128 114 128 114;
   border-image-width: calc(128 * var(--u)) calc(114 * var(--u));
   border-image-repeat: stretch;
-  /* espaço livre para o texto, longe dos ornamentos */
-  padding: calc(64 * var(--u)) calc(52 * var(--u));
+  /* espaço livre para a imagem do texto, longe dos ornamentos */
+  padding: calc(72 * var(--u)) calc(48 * var(--u));
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
 
 .boasvindas--visible .boasvindas__moldura {
   opacity: 1;
-}
-
-/* Texto da boas-vindas. Para mudar o tamanho da letra, mexa no font-size;
-   para deixar o texto mais estreito ou mais largo, mexa no max-width. */
-.boasvindas__texto {
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
-  text-align: center;
-  font-family: var(--font-texto);
-  font-size: 1rem;
-  line-height: 1.7;
-  color: var(--preto);
-}
-
-.boasvindas__paragrafo {
-  margin: 0 0 1.4em;
-}
-
-.boasvindas__fecho {
-  margin: 0;
-  font-family: var(--font-elegante);
-  font-style: italic;
-  font-size: 1.5em;
-  line-height: 1.5;
 }
 
 /* celulares bem estreitos: cantos um pouco menores */
@@ -80,11 +55,6 @@
   }
 
   .boasvindas__moldura {
-    max-width: 520px;
-  }
-
-  .boasvindas__texto {
-    max-width: 400px;
-    font-size: 1.1rem;
+    max-width: 560px;
   }
 }

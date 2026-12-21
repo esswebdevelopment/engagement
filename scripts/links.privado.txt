@@ -1,0 +1,29 @@
+1 - Vinícius e Melissa
+    https://anaeerick.vercel.app/?c=r6nf3daqad9j
+
+2 - Felipe e Sthepany
+    https://anaeerick.vercel.app/?c=q5x8szukdzvg
+
+3 - Paulinho e Dayse
+    https://anaeerick.vercel.app/?c=xsqh3kmxzh2y
+
+4 - Paulo e Adjane
+    https://anaeerick.vercel.app/?c=q6c6535h2fz4
+
+5 - Joel e Suely
+    https://anaeerick.vercel.app/?c=6nbsdph87bf9
+
+6 - Boré e Mici
+    https://anaeerick.vercel.app/?c=taga2vtekbhr
+
+7 - Edilene e Adilson
+    https://anaeerick.vercel.app/?c=9enhdw2dygcf
+
+8 - Rafaela e Victor
+    https://anaeerick.vercel.app/?c=tka6jvuwh4uw
+
+9 - Elias e Bia
+    https://anaeerick.vercel.app/?c=mx8bpwb88278
+
+--- Opcional: cole no Code.gs do Apps Script (troque a linha CODIGOS_VALIDOS) ---
+const CODIGOS_VALIDOS = ["r6nf3daqad9j", "q5x8szukdzvg", "xsqh3kmxzh2y", "q6c6535h2fz4", "6nbsdph87bf9", "taga2vtekbhr", "9enhdw2dygcf", "tka6jvuwh4uw", "mx8bpwb88278"];

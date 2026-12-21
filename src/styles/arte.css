@@ -1,0 +1,58 @@
+/* Imagens de texto do Figma.
+   --escala-texto: 1 = tamanho exato do Figma (12px no celular).
+   Para aumentar o texto de TODAS as seções de uma vez, suba o número
+   (por exemplo, 1.15 no celular e 1.5 no desktop). */
+:root {
+  --escala-texto: 1;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --escala-texto: 1.4;
+  }
+}
+
+.arte {
+  position: relative;
+  /* --w vem do componente (largura do SVG no Figma) */
+  width: calc(var(--w) * var(--escala-texto) * 1px);
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.arte__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* área clicável invisível por cima do botão desenhado na imagem */
+.arte__link {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s ease;
+}
+
+/* aumenta a área de toque (o botão do Figma tem só 30px de altura) */
+.arte__link::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.arte__link:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (hover: hover) {
+  .arte__link:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+.arte__link:focus-visible {
+  outline: 3px solid var(--branco);
+  outline-offset: 4px;
+}

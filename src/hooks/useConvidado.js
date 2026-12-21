@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { gerarId, decifrar } from "../utils/cripto.js";
 
 // Lê o código do link (?c=codigo), sem diferenciar maiúsculas e espaços.
 function lerCodigo() {
@@ -6,22 +7,20 @@ function lerCodigo() {
   return c ? c.trim().toLowerCase() : "";
 }
 
-function normalizar(g) {
-  return {
-    codigo: g.codigo.toLowerCase(),
-    nome: g.nome,
-    // "plural" pode vir no JSON; se não vier, deduz pelo nome ("Maria e José", "Família Souza")
-    plural:
-      typeof g.plural === "boolean" ? g.plural : /\s(e|&)\s|,|fam[ií]lia/i.test(g.nome),
-    // padrinhos: /padrinh|madrinh/i.test(g.tipo || ""),
-    // mensagem: g.mensagem || "",
-  };
+// Procura o convite no arquivo criptografado e abre os dados com o código do link.
+// Devolve { codigo, nome, plural } ou null se o código não existir.
+async function procurar(codigo) {
+  const { default: lista } = await import("../data/convidados.json");
+  const id = await gerarId(codigo);
+  const entrada = lista.find((e) => e.id === id);
+  if (!entrada) return null;
+  const dados = await decifrar(entrada, codigo);
+  return { codigo, nome: dados.nome, plural: Boolean(dados.plural) };
 }
 
 // Devolve { status, codigo, convidado }.
 //   status: "sem-codigo" | "carregando" | "ok" | "invalido"
-// O JSON da lista só é baixado (import dinâmico) quando existe ?c= na URL,
-// então quem abre o site sem código não carrega a lista.
+// A lista só é baixada (import dinâmico) quando existe ?c= na URL.
 export default function useConvidado() {
   const [estado, setEstado] = useState(() => {
     const codigo = lerCodigo();
@@ -33,17 +32,14 @@ export default function useConvidado() {
     if (!codigo) return;
     let cancelado = false;
 
-    import("../data/convidados.json")
-      .then((modulo) => {
+    procurar(codigo)
+      .then((convidado) => {
         if (cancelado) return;
-        const achado = modulo.default.find((g) => g.codigo.toLowerCase() === codigo);
-        setEstado((s) => ({
-          ...s,
-          status: achado ? "ok" : "invalido",
-          convidado: achado ? normalizar(achado) : null,
-        }));
+        setEstado((s) => ({ ...s, status: convidado ? "ok" : "invalido", convidado }));
       })
-      .catch(() => {
+      .catch((erro) => {
+        // código errado, arquivo ilegível ou navegador sem crypto.subtle (só existe em https/localhost)
+        console.error("Convite:", erro);
         if (!cancelado) setEstado((s) => ({ ...s, status: "invalido" }));
       });
 
