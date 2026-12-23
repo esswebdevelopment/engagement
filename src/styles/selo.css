@@ -1,7 +1,7 @@
 /* Selo de envio do RSVP: círculo girando que se fecha e vira um check. */
 .selo {
   display: block;
-  margin: 8px auto;
+  margin: 0 auto;
   color: var(--rsvp-destaque, var(--creme)); /* mesma cor dos textos do RSVP */
   overflow: visible;
   animation: selo-entrar 0.5s ease both;

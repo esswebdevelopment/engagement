@@ -4,6 +4,7 @@
   --rsvp-texto: var(--creme);
   --rsvp-destaque: var(--creme);
   --rsvp-sobre-destaque: var(--vinho);
+  --rsvp-espaco: 24px; /* espaçamento único entre todos os elementos do RSVP */
 
   position: relative;
   z-index: 1; /* cobre a hero, que fica "presa" atrás (sticky) */
@@ -32,7 +33,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 24px;
+  gap: var(--rsvp-espaco);  
   width: min(94vw, 420px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
@@ -45,11 +46,21 @@
 /* todos os textos herdam a tipografia acima: mesmo tamanho, sem itálico */
 .rsvp__saudacao,
 .rsvp__titulo,
-.rsvp__texto,
-.rsvp__status {
+.rsvp__texto {
   margin: 0;
   font: inherit;
   letter-spacing: inherit;
+}
+
+/* aviso "Enviando…" só para leitores de tela: não ocupa espaço na página */
+.rsvp__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 /* a pergunta segue o padrão dos títulos do site (DRESS CODE, SEU VOUCHER...): caixa alta.
@@ -67,9 +78,8 @@
 .rsvp__botoes {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--rsvp-espaco);
   width: 100%;
-  margin-top: 8px;
 }
 
 /* Botões quadrados (sem cantos arredondados), com alvo de toque grande (60px) */
