@@ -36,7 +36,7 @@
 
 /* zoom bem lento, para a foto "respirar" */
 .slide--zoom .slide__img {
-  animation: slide-zoom 10s ease-out forwards;
+  animation: slide-zoom 12s ease-in-out forwards;
 }
 
 /* opcional: foto em preto e branco (pb: true em slides.js) */

@@ -13,13 +13,13 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  /* mantém o casal no enquadramento quando a foto é cortada no celular */
-  object-position: 48% 50%;
-  /* começa desfocada; a scale esconde as bordas esmaecidas do blur */
-  filter: blur(18px);
+  /* começa desfocada; a scale esconde as bordas esmaecidas do blur.
+     brightness(0.8) deixa o fundo sempre um pouco mais escuro, para o título ter destaque
+     (0.7 = mais escuro, 0.9 = mais claro) */
+  filter: blur(18px) brightness(0.8);
   transform: scale(1.1);
   transition: filter 3s ease, transform 3s ease;
+  will-change: filter, transform;
 }
 
 /* escurece topo e base para o monograma e o título ficarem legíveis */
@@ -74,8 +74,8 @@
 
 /* ---- estado revelado (depois do "Toque para entrar") ---- */
 .hero--revealed .hero__image {
-  filter: none;
-  transform: none;
+  filter: blur(0px) brightness(0.8);
+  transform: scale(1);
 }
 
 .hero--revealed .hero__title {
