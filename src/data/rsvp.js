@@ -3,7 +3,7 @@
 export const rsvpTextos = {
   padrao: {
     grupo: "Sua resposta",
-    saudacao: (nome) => `Olá, ${nome}!`,
+    saudacao: (nome) => `${nome}!`,
     pergunta: (p) => (p ? "Vocês poderão estar conosco?" : "Você poderá estar conosco?"),
     sim: (p) => (p ? "Sim, estaremos presentes!" : "Sim, estarei presente!"),
     nao: (p) =>

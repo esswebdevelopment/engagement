@@ -7,4 +7,4 @@ export const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyFnCLap
 export const WHATSAPP_NUMERO = "5511951534515";
 
 // Usado na mensagem pré-preenchida do WhatsApp.
-export const EVENTO_RESUMO = "30 de janeiro de 2027, às 19h";
+export const EVENTO_RESUMO = "30 de janeiro de 2027, às 19h30";
