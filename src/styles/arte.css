@@ -7,6 +7,7 @@
 :root {
   --escala-mobile: 0.31;
   --escala-desktop: 1.4;
+  --texto-site: calc(12 * var(--escala-mobile) * 1vw); /* texto de 12px do Figma, na escala do celular */
 }
 
 .arte {
@@ -18,6 +19,10 @@
 }
 
 @media (min-width: 900px) {
+  :root {
+    --texto-site: calc(12 * var(--escala-desktop) * 1px);
+  }
+
   .arte {
     width: calc(var(--w) * var(--escala-desktop) * 1px);
   }

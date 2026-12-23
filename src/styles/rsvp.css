@@ -6,68 +6,62 @@
   --rsvp-sobre-destaque: var(--vinho);
 
   position: relative;
-  z-index: 1; /* cobre a hero, que fica "grudada" atrás (sticky) */
+  z-index: 1; /* cobre a hero, que fica "presa" atrás (sticky) */
   display: grid;
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 160px 20px calc(env(safe-area-inset-bottom, 0px) + 72px);
+  padding: 160px 3vw calc(env(safe-area-inset-bottom, 0px) + 72px);
   background: var(--rsvp-fundo);
   color: var(--rsvp-texto);
   text-align: center;
-}
 
-/* Padrinhos: fundo vinho, ecoando a seção do evento */
-/* .rsvp--padrinhos {
-  --rsvp-fundo: var(--vinho);
-  --rsvp-texto: var(--branco);
-  --rsvp-destaque: var(--branco);
-  --rsvp-sobre-destaque: var(--vinho);
-} */
+  /* Tipografia do site (a mesma das imagens do Figma):
+     Adobe Garamond Pro, Regular, altura de linha 17/12, espaçamento 2%.
+     O tamanho vem do --texto-site (arte.css), igual ao das seções acima. */
+  font-family: var(--font-texto);
+  font-style: normal;
+  font-weight: 400;
+  font-size: var(--texto-site, 14.5px);
+  line-height: 1.4167;
+  letter-spacing: 0.02em;
+}
 
 .rsvp__conteudo {
   position: relative; /* referência do Canto */
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 20px;
-  width: 100%;
-  max-width: 480px;
+  gap: 24px;
+  width: min(94vw, 420px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
+
 .rsvp--visible .rsvp__conteudo {
   opacity: 1;
 }
 
-.rsvp__saudacao {
+/* todos os textos herdam a tipografia acima: mesmo tamanho, sem itálico */
+.rsvp__saudacao,
+.rsvp__titulo,
+.rsvp__texto,
+.rsvp__status {
   margin: 0;
-  font-family: var(--font-texto);
-  font-size: 1.3rem;
-  letter-spacing: 0.04em;
+  font: inherit;
+  letter-spacing: inherit;
 }
 
+/* a pergunta segue o padrão dos títulos do site (DRESS CODE, SEU VOUCHER...): caixa alta.
+   Para voltar a frase normal, apague a linha text-transform. */
 .rsvp__titulo {
-  margin: 0;
-  font-family: var(--font-elegante);
-  font-style: italic;
-  font-weight: 400;
-  font-size: clamp(2rem, 8vw, 2.7rem);
-  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   outline: none; /* o foco é só para leitores de tela */
 }
 
 .rsvp__texto {
-  margin: 0;
   max-width: 36ch;
-  font-family: var(--font-texto);
-  font-size: 1.2rem;
-  line-height: 1.6;
-}
-
-.rsvp__status {
-  font-family: var(--font-texto);
-  font-size: 1.1rem;
 }
 
 .rsvp__botoes {
@@ -78,27 +72,26 @@
   margin-top: 8px;
 }
 
-/* Botões grandes: alvo de toque confortável (68px) e texto de 1.3rem */
+/* Botões quadrados (sem cantos arredondados), com alvo de toque grande (60px) */
 .rsvp__botao {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   width: 100%;
-  min-height: 68px;
-  padding: 16px 22px;
-  border: 2px solid var(--rsvp-destaque);
-  border-radius: 4px;
+  min-height: 60px;
+  padding: 14px 22px;
+  border: 1.5px solid var(--rsvp-destaque);
+  border-radius: 0;
   background: transparent;
   color: var(--rsvp-destaque);
-  font-family: var(--font-texto);
-  font-size: 1.3rem;
-  line-height: 1.25;
+  font: inherit;
+  letter-spacing: inherit;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  transition: background 0.25s ease, color 0.25s ease, opacity 0.25s ease;
 }
 
 .rsvp__botao--sim {
@@ -106,18 +99,26 @@
   color: var(--rsvp-sobre-destaque);
 }
 
-.rsvp__botao--nao:hover {
-  background: color-mix(in srgb, var(--rsvp-destaque) 12%, transparent);
+/* botões secundários: mesma medida, traço mais discreto */
+.rsvp__botao--suave {
+  min-height: 52px;
+  border-color: color-mix(in srgb, var(--rsvp-destaque) 55%, transparent);
 }
 
-.rsvp__botao--suave {
-  min-height: 56px;
-  border-width: 1px;
-  font-size: 1.15rem;
-  opacity: 0.9;
+.rsvp__botao:active:not(.rsvp__botao--sim) {
+  background: color-mix(in srgb, var(--rsvp-destaque) 14%, transparent);
 }
-.rsvp__botao--suave:hover {
-  opacity: 1;
+
+/* hover só em quem tem mouse (no celular ele "gruda" depois do toque) */
+@media (hover: hover) {
+  .rsvp__botao--nao:hover,
+  .rsvp__botao--suave:hover {
+    background: color-mix(in srgb, var(--rsvp-destaque) 14%, transparent);
+  }
+
+  .rsvp__botao--sim:hover {
+    opacity: 0.9;
+  }
 }
 
 .rsvp__botao:focus-visible {
@@ -137,8 +138,5 @@
 @media (min-width: 900px) {
   .rsvp {
     padding-top: 200px;
-  }
-  .rsvp__botao--sim:hover {
-    opacity: 0.9;
   }
 }
