@@ -1,23 +1,26 @@
 /* Imagens de texto do Figma.
-   --escala-texto: 1 = tamanho exato do Figma (12px no celular).
-   Para aumentar o texto de TODAS as seções de uma vez, suba o número
-   (por exemplo, 1.15 no celular e 1.5 no desktop). */
+   Celular: a largura é proporcional à tela (vw), então o texto cresce junto com o aparelho.
+     --escala-mobile: 0.31  ->  em uma tela de 390px, o texto de 12px do Figma fica com ~14,5px.
+     Subir esse número aumenta o texto, mas a imagem mais larga (Dress Code) já ocupa
+     quase a tela inteira, então acima de ~0.31 ela é cortada pelo limite da tela.
+   Computador: --escala-desktop é um multiplicador do tamanho do Figma (1 = 12px). */
 :root {
-  --escala-texto: 1;
-}
-
-@media (min-width: 900px) {
-  :root {
-    --escala-texto: 1.4;
-  }
+  --escala-mobile: 0.31;
+  --escala-desktop: 1.4;
 }
 
 .arte {
   position: relative;
   /* --w vem do componente (largura do SVG no Figma) */
-  width: calc(var(--w) * var(--escala-texto) * 1px);
+  width: calc(var(--w) * var(--escala-mobile) * 1vw);
   max-width: 100%;
   margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .arte {
+    width: calc(var(--w) * var(--escala-desktop) * 1px);
+  }
 }
 
 .arte__img {

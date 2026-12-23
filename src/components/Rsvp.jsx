@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import Canto from "./Canto.jsx";
+import Selo from "./Selo.jsx";
 import useReveal from "../hooks/useReveal.js";
 import { enviarResposta, lerRespostaSalva } from "../services/rsvp.js";
 import { linkWhatsApp } from "../services/whatsapp.js";
 import { rsvpTextos } from "../data/rsvp.js";
 import "../styles/rsvp.css";
+
+const TEMPO_MINIMO = 1200; // ms que o círculo gira, mesmo com internet rápida
 
 function IconeWhats() {
   return (
@@ -46,15 +49,18 @@ function RsvpCartao({ status, convidado, variante }) {
   const t = { ...rsvpTextos.padrao, ...(rsvpTextos[variante] || {}) };
   const plural = convidado?.plural ?? false;
   const enviando = fase === "enviando";
-  const cor = variante === "padrinhos" ? "branco" : "preto";
 
   const responder = async (valor) => {
     if (enviando) return;
     interagiu.current = true;
     setResposta(valor);
     setFase("enviando");
+    const inicio = Date.now();
     try {
       await enviarResposta({ codigo, nome: convidado.nome, resposta: valor });
+      // garante que o círculo gire por um instante antes de virar check
+      const falta = TEMPO_MINIMO - (Date.now() - inicio);
+      if (falta > 0) await new Promise((ok) => setTimeout(ok, falta));
       setFase("enviado");
     } catch {
       setFase("erro");
@@ -92,7 +98,7 @@ function RsvpCartao({ status, convidado, variante }) {
     >
       <div className="rsvp__conteudo" aria-busy={enviando}>
         <Canto posicao="seta-cima" cor="branco" />
-        
+
         {status === "ok" && <p className="rsvp__saudacao">{t.saudacao(convidado.nome)}</p>}
 
         <h2 ref={tituloRef} tabIndex={-1} className="rsvp__titulo">
@@ -100,16 +106,20 @@ function RsvpCartao({ status, convidado, variante }) {
         </h2>
         {texto && <p className="rsvp__texto">{texto}</p>}
 
+        {/* círculo girando (enviando) que se fecha e vira check (enviado) */}
+        {status === "ok" && (fase === "enviando" || fase === "enviado") && (
+          <Selo pronto={fase === "enviado"} />
+        )}
+
         <div className="rsvp__status" role="status" aria-live="polite">
           {enviando ? t.enviando : ""}
         </div>
 
-        {status === "ok" && (fase === "pergunta" || fase === "enviando") && (
+        {status === "ok" && fase === "pergunta" && (
           <div className="rsvp__botoes" role="group" aria-label={t.grupo}>
             <button
               type="button"
               className="rsvp__botao rsvp__botao--sim"
-              disabled={enviando}
               onClick={() => responder("confirmado")}
             >
               {t.sim(plural)}
@@ -117,7 +127,6 @@ function RsvpCartao({ status, convidado, variante }) {
             <button
               type="button"
               className="rsvp__botao rsvp__botao--nao"
-              disabled={enviando}
               onClick={() => responder("nao_comparece")}
             >
               {t.nao(plural)}
@@ -154,7 +163,7 @@ function RsvpCartao({ status, convidado, variante }) {
           </button>
         )}
 
-        {fase !== "enviado" && (
+        {fase !== "enviado" && fase !== "enviando" && (
           <a
             className={`rsvp__botao ${status === "invalido" ? "rsvp__botao--sim" : "rsvp__botao--suave"}`}
             href={whats}

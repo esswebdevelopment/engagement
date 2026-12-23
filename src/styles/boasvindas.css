@@ -5,14 +5,13 @@
   justify-content: center;
   align-items: center; /* moldura no meio da seção */
   min-height: 100vh;
-  min-height: 100svh; /* a seção branca ocupa a tela toda */
-  padding: 72px 16px;
-  /* mesmo branco do fundo da moldura: ela se funde com a seção */
+  min-height: 100svh; /* a seção ocupa a tela toda */
+  padding: 72px 3vw;
   background: var(--creme); /* #F3F5E7 */
   color: var(--preto);
   /* "u" = quanto vale 1px do desenho original da moldura na tela.
      Aumente para cantos maiores, diminua para cantos menores. */
-  --u: 0.8px;
+  --u: 0.6px;
 }
 
 /*
@@ -31,21 +30,15 @@
   border-image-slice: 128 114 128 114;
   border-image-width: calc(128 * var(--u)) calc(114 * var(--u));
   border-image-repeat: stretch;
-  /* espaço livre para a imagem do texto, longe dos ornamentos */
-  padding: calc(72 * var(--u)) calc(48 * var(--u));
+  /* em cima e embaixo: folga para o texto não encostar nos ornamentos dos cantos;
+     nas laterais: pouca margem, para o texto poder ser maior no celular */
+  padding: calc(130 * var(--u)) calc(36 * var(--u));
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
 
 .boasvindas--visible .boasvindas__moldura {
   opacity: 1;
-}
-
-/* celulares bem estreitos: cantos um pouco menores */
-@media (max-width: 360px) {
-  .boasvindas {
-    --u: 0.68px;
-  }
 }
 
 @media (min-width: 900px) {
@@ -55,6 +48,6 @@
   }
 
   .boasvindas__moldura {
-    max-width: 560px;
+    padding: calc(130 * var(--u)) calc(48 * var(--u));
   }
 }

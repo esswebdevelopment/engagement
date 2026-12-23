@@ -14,7 +14,7 @@
 
 /* a imagem aparece depois que a tela sobe */
 .evento__card {
-  width: min(86vw, 520px);
+  width: min(94vw, 520px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }

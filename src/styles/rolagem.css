@@ -1,0 +1,13 @@
+/* Regras necessárias para a rolagem suave (Lenis) funcionar bem */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

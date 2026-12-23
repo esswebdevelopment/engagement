@@ -7,13 +7,13 @@
   place-items: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: 96px 20px;
+  padding: 96px 3vw;
   background: var(--vinho);
   color: var(--branco);
 }
 
 .secao__conteudo {
-  width: min(86vw, 520px);
+  width: min(94vw, 520px);
   opacity: 0;
   transition: opacity 1.6s ease 0.2s;
 }
