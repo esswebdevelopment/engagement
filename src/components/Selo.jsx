@@ -3,13 +3,14 @@ import "../styles/selo.css";
 // Selo de envio do RSVP: círculo girando que se fecha e vira um check.
 // pronto = false -> girando (enviando) | pronto = true -> anel fechado com check.
 // O mesmo elemento é reaproveitado entre os dois estados, por isso a transição é suave.
+// Tamanho: width/height abaixo (em pixels).
 export default function Selo({ pronto }) {
   return (
     <svg
       className={`selo ${pronto ? "selo--pronto" : ""}`}
       viewBox="0 0 64 64"
-      width="72"
-      height="72"
+      width="40"
+      height="40"
       aria-hidden="true"
       focusable="false"
     >

@@ -1,4 +1,4 @@
-/* Selo de envio do RSVP: círculo girando que se fecha e vira um check. */
+/* Selo de envio do RSVP: círculo fino girando que se fecha e vira um check. */
 .selo {
   display: block;
   margin: 0 auto;
@@ -15,15 +15,15 @@
   stroke-linejoin: round;
 }
 
-/* anel de fundo, mais claro */
+/* anel de fundo, bem discreto */
 .selo__trilho {
-  stroke-width: 2;
-  opacity: 0.25;
+  stroke-width: 1.5;
+  opacity: 0.22;
 }
 
 /* arco que gira. Circunferência = 2π × 28 ≈ 176; o arco ocupa 49 (cerca de 28%) */
 .selo__arco {
-  stroke-width: 2.5;
+  stroke-width: 2;
   stroke-dasharray: 49 127;
   transform-box: fill-box;
   transform-origin: center;
@@ -36,16 +36,20 @@
   stroke-dasharray: 176 0;
 }
 
-/* check: é desenhado depois que o anel fecha */
+/* check: totalmente invisível até o anel fechar, depois é desenhado.
+   O intervalo longo (100) e o opacity evitam o "pontinho" da ponta aparecer antes da hora. */
 .selo__check {
-  stroke-width: 3;
-  stroke-dasharray: 40;
+  stroke-width: 2.5;
+  stroke-dasharray: 40 100;
   stroke-dashoffset: 45; /* escondido */
-  transition: stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s;
+  opacity: 0;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.55s,
+    opacity 0s linear 0.55s;
 }
 
 .selo--pronto .selo__check {
   stroke-dashoffset: 0;
+  opacity: 1;
 }
 
 @keyframes selo-girar {
