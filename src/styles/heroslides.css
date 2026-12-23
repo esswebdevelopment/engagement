@@ -1,0 +1,51 @@
+/* Slide da capa */
+.hero__slides {
+  background: var(--preto);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  /* foto parada: só some depois que a próxima já cobriu tudo (sem "piscada" escura) */
+  transition: opacity 0s linear 2.6s;
+}
+
+/* foto da vez: entra por cima, aparecendo devagar */
+.slide--atual {
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 2.6s ease-in-out;
+}
+
+/* foto anterior: fica por baixo, inteira, até a nova terminar de aparecer */
+.slide--anterior {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+}
+
+.slide__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+}
+
+/* zoom bem lento, para a foto "respirar" */
+.slide--zoom .slide__img {
+  animation: slide-zoom 10s ease-out forwards;
+}
+
+/* opcional: foto em preto e branco (pb: true em slides.js) */
+.slide--pb .slide__img {
+  filter: grayscale(1) contrast(1.05);
+}
+
+@keyframes slide-zoom {
+  to {
+    transform: scale(1.07);
+  }
+}

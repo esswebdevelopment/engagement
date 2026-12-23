@@ -3,7 +3,7 @@ import MusicToggle from "../components/MusicToggle.jsx";
 import Transicao from "../components/Transicao.jsx";
 import Boasvindas from "../components/Boasvindas.jsx";
 import Evento from "../components/Evento.jsx";
-import hero from "../assets/hero.jpg";
+import HeroSlides from "../components/HeroSlides.jsx";
 import useConvidado from "../hooks/useConvidado.js";
 import Rsvp from "../components/Rsvp.jsx";
 import DressCode from "../components/DressCode.jsx";
@@ -13,7 +13,6 @@ import tituloMobile from "../assets/We Will Have Our Engagement.svg";
 import "../styles/home.css";
 
 export default function Home({ entered, music }) {
-
   const { status, convidado } = useConvidado();
 
   return (
@@ -22,7 +21,8 @@ export default function Home({ entered, music }) {
         className={`hero ${entered ? "hero--revealed" : ""}`}
         aria-labelledby="home-title"
       >
-        <img className="hero__image" src={hero} alt="" fetchPriority="high" />
+        {/* slide das fotos da capa (fotos e enquadramentos em src/data/slides.js) */}
+        <HeroSlides ativo={entered} />
         <div className="hero__shade" aria-hidden="true" />
 
         <Header />
@@ -47,7 +47,8 @@ export default function Home({ entered, music }) {
         <Transicao fundo={<Boasvindas />} painel={<Evento />} />
         <DressCode />
         <Cortesia />
-        <Rsvp status={status} convidado={convidado} />      </div>
+        <Rsvp status={status} convidado={convidado} />
+      </div>
     </>
   );
 }
